@@ -1,0 +1,39 @@
+OLD FILENAME -> NEW FILENAME | DESCRIPTION
+================================================================================
+add collaborator.png                          -> add_collaborator.png             | Ajout du collaborateur Ysn-Ir avec invitation
+add collaborator 2.png                        -> add_collaborator_pending.png     | Invitation en attente pour Ysn-Ir dans les paramtres du repo
+new project and choose templates.png          -> [DROPPED DUPLICATE]            | DOUBLON exact (mme hash que add collaborator 2.png) - ignor
+create repo.png                               -> create_repo.png                  | Cration du dpt public recordia-ilia par hachemite
+clone project.png                             -> clone_project.png                | Clonage local initial du dpt GitHub via PowerShell
+first commit and push.png                     -> first_commit_push.png            | Premier commit et vrification de la branche main locale
+verifying repo pull and change branch .png    -> verify_pull_change_branch.png    | Synchronisation git pull et cration de branche locale
+start kanban.png                              -> start_kanban_templates.png       | Slection du modle Kanban dans GitHub Projects
+start kanban 2.png                            -> start_kanban_board.png           | Initialisation du tableau Kanban avec limites WIP 0/5 et 0/3
+workflow automation active.png                -> workflow_automation_active.png   | Activation de l automatisation GitHub Projects (PR merged -> Done)
+project early stage.png                       -> project_early_stage.png          | Prototype initial de l interface graphique et push de la branche feature
+creating feature.png                          -> create_label_feature.png         | Cration du label GitHub feature (#0b61c8)
+creating issue with all project label.png     -> create_issue_project_label.png   | Cration de l issue #1 avec assignation, label feature et priorit P0
+list of issues in repository issues.png       -> issues_repo_list.png             | Liste complte des 8 issues ouvertes dans GitHub Issues
+backlog.png                                   -> kanban_backlog_wip_exceeded.png  | Tableau Kanban montrant le dpassement de la limite WIP dans Todo (7/5)
+issues in priority board.png                  -> issues_priority_board.png        | Vue personnalise Priority board (High, Medium, Low)
+team view in first todo issues.png            -> team_view_initial_todo.png       | Vue personnalise Team items montrant la rpartition initiale
+pushing the new branch.png                    -> push_new_branch.png              | Push de la branche feature/Creating_user_interface vers origin
+new pull notification.png                     -> pr_banner_notification.png       | Bannire GitHub Compare & pull request aprs push
+Creating pull request and close an issues.png -> create_pr_closes_issue.png       | Ouverture de la PR #9 lie  l issue #2 via Closes #2
+page of pull request and close an issues.png  -> pr_page_mergeable.png            | Page de la PR #9 prte pour merge sans conflit
+issues and pull request while in backlog.png  -> kanban_backlog_pr_merged.png     | Kanban Backlog aprs merge: issue #2 et PR #9 dplaces en Done
+issues and pull request while in team view.png -> team_view_pr_merged.png          | Vue Team items aprs intgration de la PR #9
+all_issue_solved.png                          -> all_issues_closed.png            | Liste des issues: 8 issues fermes, 0 ouverte
+kanban_final-maybe.png                        -> kanban_final_board.png           | Tableau Kanban final avec les cartes en cours et termines
+team-view_final-maybe.png                     -> team_view_final.png              | Vue Team items finale montrant les 8 tches termines
+roadmap.png                                   -> roadmap_view.png                 | Vue Roadmap GitHub Projects montrant la chronologie
+git_pull.png                                  -> incident_unrelated_histories.png | Incident Git: fatal refusing to merge unrelated histories
+git_commit-graph-and log.png                  -> incident_recovery_graph.png      | Rsolution de l incident: git reset --hard origin/main et graphe
+ui.png                                        -> app_ui_main.png                  | Interface graphique finale de RecordiaILIA (Steps Recorder)
+settings.png                                  -> app_settings_dialog.png          | Bote de dialogue des paramtres de l application
+sreenshot-saved.png                           -> saved_screenshots_explorer.png   | Dossier des captures horodates dans l explorateur Windows
+report-saved-example.png                      -> saved_html_report_browser.png    | Rapport interactif HTML gnr affich dans Brave
+terminal-view-project.png                     -> app_live_terminal_execution.png  | Excution live de RecordiaILIA avec logs d vnements
+diff.png                                      -> git_diff_branches.png            | Inspection git diff --stat sur les branches de maintenance
+push-commit-fix.png                           -> git_push_commit_fix.png          | Cration et commit d un correctif sur branche ddie fix/11
+pytest.png                                    -> pytest_execution_passed.png      | Excution de la suite de tests unitaires (21 tests valids)

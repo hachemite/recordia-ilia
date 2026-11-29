@@ -1,0 +1,1019 @@
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------------------------
+% 1. Encodage et Langue
+% ------------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% ------------------------------------------------------------------------------
+% 2. Géométrie et Mise en Page
+% ------------------------------------------------------------------------------
+\usepackage[margin=2.2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% ------------------------------------------------------------------------------
+% 3. Typographie et Tableaux
+% ------------------------------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{fontawesome5}
+
+% ------------------------------------------------------------------------------
+% 4. Couleurs et Macros Sémantiques (Fichier Partagé)
+% ------------------------------------------------------------------------------
+\input{preamble-colors.tex}
+
+% ------------------------------------------------------------------------------
+% 5. Liens Hypertextes
+% ------------------------------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    filecolor=primaryblue,
+    urlcolor=accentblue,
+    citecolor=colorteal,
+    pdftitle={Rapport de TP4 - Gestion de Projet Logiciel : Git, GitHub & Kanban (RecordiaILIA)},
+    pdfauthor={Hachem Squalli El Houssaini, Yassine Ouali},
+    pdfsubject={ENSA Fès - Filière ILIA - 5e Année},
+    pdfkeywords={Git, GitHub, Kanban, RecordiaILIA, CI/CD, Feature Branch}
+}
+
+% ------------------------------------------------------------------------------
+% 6. Configuration des En-têtes et Pieds de Page
+% ------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primaryblue!40}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\sffamily\bfseries\textcolor{primaryblue}{RecordiaILIA} \textbar\ \textcolor{darkslate}{Gestion de Projet Logiciel (TP4)}}
+\fancyhead[R]{\small\sffamily\textcolor{darkteal}{ENSA Fès -- ILIA 5}}
+\fancyfoot[L]{\small\sffamily\textcolor{gray}{H. Squalli El Houssaini \& Y. Ouali}}
+\fancyfoot[C]{\small\sffamily\thepage}
+\fancyfoot[R]{\small\sffamily\textcolor{gray}{Git, GitHub \& Kanban}}
+
+% ------------------------------------------------------------------------------
+% 7. Formatage des Titres de Section
+% ------------------------------------------------------------------------------
+\titleformat{\section}
+  {\Large\bfseries\sffamily\color{primaryblue}}
+  {\thesection}{1em}{}[\color{primaryblue!30}\titlerule]
+
+\titleformat{\subsection}
+  {\large\bfseries\sffamily\color{accentblue}}
+  {\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\sffamily\color{darkslate}}
+  {\thesubsubsection}{1em}{}
+
+% ------------------------------------------------------------------------------
+% 8. Configuration des Blocs de Code Listings
+% ------------------------------------------------------------------------------
+\lstset{
+    basicstyle=\ttfamily\scriptsize\color{white},
+    backgroundcolor=\color{darkslate},
+    breaklines=true,
+    frame=none,
+    numbers=none,
+    keywordstyle=\color{colororange}\bfseries,
+    stringstyle=\color{colorgreen},
+    commentstyle=\color{gray},
+    keepspaces=true,
+    columns=fullflexible,
+    showstringspaces=false
+}
+
+% ==============================================================================
+% DÉBUT DU DOCUMENT
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% PAGE DE GARDE OFFICIELLE
+% ------------------------------------------------------------------------------
+\begin{titlepage}
+    \begin{center}
+        % En-tête institutionnel
+        {\Large \textbf{\textsf{ÉCOLE NATIONALE DES SCIENCES APPLIQUÉES DE FÈS}}}\\[4pt]
+        {\large \textbf{\textsf{UNIVERSITÉ SIDI MOHAMED BEN ABDELLAH}}}\\[8pt]
+        {\normalsize \textsf{Département de Génie Informatique \& Télécommunications}}\\[4pt]
+        {\normalsize \textbf{\textsf{Filière Ingénieur : Informatique \& Intelligence Artificielle (ILIA) -- 5\textsuperscript{e} Année}}}\\[20pt]
+
+        \vspace{1.2cm}
+        \hrule height 2.5pt \relax
+        \vspace{0.4cm}
+        {\Huge \bfseries \color{primaryblue} RAPPORT DE TRAVAUX PRATIQUES}\\[8pt]
+        {\LARGE \bfseries \color{accentblue} TP4 : Git, GitHub et Gestion de Projet Agile Kanban}\\[10pt]
+        {\Large \bfseries Application Desktop : \textcolor{darkteal}{RecordiaILIA}}\\[4pt]
+        {\small \textsf{Utilitaire Python d'Enregistrement Automatisé d'Étapes (PSR) et de Capture Vidéo}}
+        \vspace{0.4cm}
+        \hrule height 1.2pt \relax
+
+        \vspace{1.8cm}
+
+        % Cadre Équipe et Renseignements Pédagogiques
+        \begin{tcolorbox}[
+            enhanced,
+            colback=lightblue,
+            colframe=accentblue,
+            arc=3mm,
+            boxrule=1.2pt,
+            width=0.92\textwidth
+        ]
+            \begin{tabularx}{\textwidth}{lX}
+                \textbf{\textcolor{primaryblue}{Module :}} & Gestion de projet logiciel (Qualité \& Pilotage Agile) \\
+                \textbf{\textcolor{primaryblue}{Année Académique :}} & 2026 -- 2027 \\
+                \textbf{\textcolor{primaryblue}{Étudiants (Binôme) :}} & \\
+                \quad $\bullet$ \textbf{Hachem Squalli El Houssaini} & GitHub : \texttt{hachemite} (Auteur principal, UI \& Architecture) \\
+                \quad $\bullet$ \textbf{Yassine Ouali} & GitHub : \texttt{Ysn-Ir} (Moteurs core, Vidéo OpenCV, Tests) \\
+                \textbf{\textcolor{primaryblue}{Dépôt GitHub Public :}} & \url{https://github.com/hachemite/recordia-ilia} \\
+                \textbf{\textcolor{primaryblue}{Tableau de Bord :}} & \textsf{@hachemite's RecordiaILIA-Kanban (GitHub Projects)} \\
+                \textbf{\textcolor{primaryblue}{Date de Soutenance :}} & 3 Novembre 2026 \\
+            \end{tabularx}
+        \end{tcolorbox}
+
+        \vfill
+
+        % Résumé exécutif
+        \begin{tcolorbox}[
+            enhanced,
+            colback=lightgray,
+            colframe=grayborder,
+            arc=2mm,
+            boxrule=0.8pt,
+            width=0.92\textwidth,
+            title={\bfseries\sffamily\textcolor{darkslate}{Résumé Exécutif du Travail Réalisé}}
+        ]
+            \small
+            Ce rapport technique détaille la mise en œuvre pratique et collaborative du cycle complet d'ingénierie logicielle pour l'application desktop \textbf{RecordiaILIA}. Dans le cadre du module de Gestion de Projet Logiciel, nous avons mis en pratique l'ensemble des concepts de gestion de configuration et de pilotage agile : création et gouvernance d'un dépôt GitHub collaboratif, structuration d'un tableau Kanban avec colonnes \textbf{Todo}, \textbf{In progress} et \textbf{Done}, imposition stricte de limites de travail en cours (\textbf{WIP limits} de $5$ et $3$), gestion matricielle des issues avec niveaux de priorité et labels thématiques, et adoption rigoureuse du \textbf{Feature Branch Workflow}. Nous analysons également en profondeur la résolution d'un incident critique d'historiques divergents (\texttt{refusing to merge unrelated histories}), la gestion des versions via tags sémantiques, et la validation continue de notre code par une suite de $21$ tests automatisés avec \textbf{pytest}.
+        \end{tcolorbox}
+
+    \end{center}
+\end{titlepage}
+
+% ------------------------------------------------------------------------------
+% SOMMAIRE ET LISTES
+% ------------------------------------------------------------------------------
+\newpage
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\listoffigures
+\vspace{1cm}
+\listoftables
+\newpage
+\pagenumbering{arabic}
+
+% ==============================================================================
+% 1. INTRODUCTION GÉNÉRALE
+% ==============================================================================
+\section{Introduction Générale \& Objectifs du TP}
+\label{sec:intro}
+
+Dans le développement logiciel professionnel moderne, la qualité d'une application ne se mesure pas uniquement à l'élégance de son code source ; elle repose de manière fondamentale sur la rigueur du processus d'ingénierie, la traçabilité des modifications, la collaboration fluide entre développeurs et la maîtrise des flux de travail agiles. Ce quatrième travail pratique de \textbf{Gestion de Projet Logiciel} a pour objectif d'ancrer ces compétences clés à travers une réalisation concrète, collaborative et en conditions réelles d'équipe.
+
+Travailler en binôme sur une base de code vivante expose immédiatement aux problématiques universelles du travail collaboratif :
+\begin{itemize}[leftmargin=1.5cm]
+    \item \textbf{Coordination asynchrone :} Comment savoir sur quelle tâche travaille son coéquipier sans s'interrompre mutuellement et sans créer de conflits d'édition ?
+    \item \textbf{Traçabilité du besoin au code :} Comment s'assurer que chaque ligne de code ajoutée répond à une exigence métier claire, validée et archivée ?
+    \item \textbf{Intégrité de la branche principale :} Comment garantir que la branche \branch{main} reste stable, testable et prête pour la production à tout instant ?
+    \item \textbf{Résilience et gestion des erreurs :} Comment réagir avec méthode lorsqu'une mauvaise manipulation (comme un \cmd{git push --force}) désynchronise l'arbre des commits et bloque les synchronisations distantes ?
+\end{itemize}
+
+Pour répondre à ces enjeux, nous avons développé en binôme \textbf{RecordiaILIA}, un utilitaire desktop en Python inspiré du célèbre outil de diagnostic Windows \textit{Problem Steps Recorder} (PSR). L'application capture intelligemment les actions de l'utilisateur (clics souris, minuterie périodique ou raccourcis globaux), inspecte la fenêtre active du système d'exploitation, enregistre l'écran en vidéo haute performance et produit des rapports HTML interactifs autonomes.
+
+Toute la trajectoire du projet a été adossée à l'écosystème \textbf{Git} et \textbf{GitHub} :
+\begin{enumerate}
+    \item Mise en place d'un tableau \textbf{GitHub Projects} basé sur la méthode \textbf{Kanban}, avec colonnes \textbf{Todo}, \textbf{In progress} et \textbf{Done}.
+    \item Définition de \textbf{limites de travail en cours} (\textit{Work In Progress} -- WIP limits) pour juguler le multitâche et fluidifier le débit de livraison.
+    \item Granularisation du projet en \textbf{8 issues fondamentales} dotées de priorités (\priorityhigh, \prioritymedium, \prioritylow), de labels catégoriels et d'assignations nominatives.
+    \item Application stricte du \textbf{Feature Branch Workflow} : chaque fonctionnalité naît sur une branche isolée, est développée et testée, puis fait l'objet d'une \textbf{Pull Request} (PR) soumise à relecture et validation avant fusion non accélérée (\cmd{--no-ff}).
+    \item Automatisation complète du flux de travail : fermeture programmée des tickets et transition automatique des cartes Kanban vers \textbf{Done} lors de l'intégration des PRs.
+\end{enumerate}
+
+Le présent document constitue le rapport technique exhaustif de cette expérience. Rédigé à la première personne du pluriel, il relate avec sincérité nos choix d'ingénierie, notre organisation, les difficultés matérielles et réseau traversées, ainsi que la résolution pas à pas de l'incident critique survenu sur l'historique de notre dépôt.
+
+% ==============================================================================
+% 2. ENVIRONNEMENT TECHNIQUE ET ARCHITECTURE
+% ==============================================================================
+\section{Environnement Technique \& Architecture de RecordiaILIA}
+\label{sec:env_archi}
+
+\subsection{Choix Technologiques et Dépendances}
+
+L'application \textbf{RecordiaILIA} a été conçue pour offrir des performances temps réel sans impacter la réactivité du système d'exploitation hôte (Windows 11). Nous avons sélectionné une pile logicielle moderne articulée autour de Python 3.10+ et de bibliothèques éprouvées :
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Tkinter :} Environnement graphique natif, léger, assurant un démarrage instantané et une portabilité totale sans dépendances lourdes tierces.
+    \item \textbf{OpenCV (\texttt{opencv-python} $\ge$ 4.8.0) :} Utilisé au sein du moteur d'enregistrement vidéo \texttt{cv2.VideoWriter} avec le codec matériel \texttt{mp4v}, garantissant une cadence fluide réglable ($15$, $30$ ou $60$ FPS).
+    \item \textbf{mss ($\ge$ 9.0.1) :} Bibliothèque ultra-rapide de capture d'écran par accès direct au frame buffer du système d'exploitation, surpassant nettement les solutions basées sur PIL ImageGrab.
+    \item \textbf{Pillow ($\ge$ 10.0.0) :} Manipulation, redimensionnement et encodage sans perte des captures d'écran aux formats PNG et JPG.
+    \item \textbf{pynput ($\ge$ 1.8.0) :} Gestionnaire d'écouteurs système bas-niveau (\textit{hooks}) pour capturer les clics de souris et les raccourcis clavier globaux indépendamment du focus applicatif.
+    \item \textbf{psutil \& Win32 ctypes :} Inspection dynamique en temps réel du processus de premier plan (titre de fenêtre, nom du binaire exécutable comme \texttt{chrome.exe} ou \texttt{Code.exe}).
+    \item \textbf{pytest ($\ge$ 8.0.0) \& unittest :} Framework de test garantissant la non-régression à chaque étape du cycle de développement.
+\end{itemize}
+
+Le fichier \gitfile{requirements.txt} consigne rigoureusement l'ensemble de ces dépendances :
+\begin{lstlisting}[language=bash]
+opencv-python>=4.8.0
+mss>=9.0.1
+Pillow>=10.0.0
+pynput>=1.8.0
+psutil>=5.9.0
+pytest>=8.0.0
+\end{lstlisting}
+
+\subsection{Architecture Logicielle Modulaire}
+
+Afin de permettre un travail en parallèle sans conflits de fusion récurrents, nous avons structuré la base de code selon une architecture modulaire en couches bien délimitées, illustrée par l'arbre de projet ci-dessous :
+
+\begin{lstlisting}
+recordia-ilia/
+|-- src/
+|   |-- main.py                   # Point d'entree applicatif et orchestration
+|   |-- capture/                  # Moteurs d'acquisition visuelle
+|   |   |-- base.py               # Classes abstraites (BaseScreenshotEngine, etc.)
+|   |   |-- screenshot.py         # Moteur de capture d'image ultra-rapide (mss)
+|   |   `-- recorder.py           # Moteur multi-threade video (OpenCV)
+|   |-- config/                   # Gestion de la configuration utilisateur
+|   |   `-- settings.py           # Persistance JSON des preferences et raccourcis
+|   |-- core/                     # Utilitaires systeme et triggers
+|   |   |-- auto_stepper.py       # Declencheurs d'etapes (Manuel, Clic, Timer)
+|   |   |-- hotkeys.py            # Ecouteur global de raccourcis pynput
+|   |   `-- window_info.py        # Inspection ctypes des fenetres actives Win32
+|   |-- storage/                  # Persistance des sessions et exportations
+|   |   |-- file_manager.py       # Organisation des repertoires et horodatage
+|   |   `-- session_manager.py    # Generation de rapports interactifs HTML/JSON
+|   `-- ui/                       # Interface graphique utilisateur (Tkinter)
+|       |-- main_window.py        # Fenetre principale de pilotage
+|       |-- settings_window.py    # Dialogue modal de configuration des touches
+|       |-- step_dialog.py        # Boite d'annotation rapide
+|       `-- step_editor_window.py # Editeur de revue et retouche des descriptions
+|-- tests/                        # Suite exhaustive de 21 tests automatises
+|   |-- test_auto_stepper.py
+|   |-- test_file_manager.py
+|   |-- test_hotkeys.py
+|   |-- test_recorder.py
+|   |-- test_screenshot.py
+|   |-- test_session_manager.py
+|   |-- test_settings.py
+|   `-- test_window_info.py
+|-- .gitignore                    # Exclusion des artefacts virtuels et captures
+|-- requirements.txt              # Dependances Python
+`-- README.md                     # Documentation utilisateur et guide d'installation
+\end{lstlisting}
+
+Ce découpage strict a constitué notre premier bouclier contre les conflits Git : Hachem s'est concentré sur l'initialisation de l'interface utilisateur (\gitfile{src/ui/main\_window.py}) et le fichier d'entrée principal, tandis que Yassine a développé les briques d'infrastructure système (\gitfile{src/capture/}, \gitfile{src/core/}, \gitfile{src/storage/}).
+
+% ==============================================================================
+% 3. MISE EN PLACE DU DÉPÔT ET GOUVERNANCE
+% ==============================================================================
+\section{Initialisation du Dépôt, Gouvernance \& Collaboration}
+\label{sec:setup}
+
+\subsection{Création du Dépôt Distant et Paramétrage}
+
+Le projet a débuté par la création du dépôt distant sur la plateforme GitHub sous l'espace de noms d'\textbf{hachemite} (\url{https://github.com/hachemite/recordia-ilia}). Le dépôt a été configuré en mode public afin de permettre une transparence totale des artefacts et des flux de travail.
+
+Lors de la création, nous avons initialisé le dépôt avec une description représentative : \textit{« A lightweight desktop utility for instant screenshot capture, screen recording, and custom hotkeys »}, ainsi qu'un premier fichier \gitfile{README.md} servant de base de documentation.
+
+\figorplaceholder{images/create_repo.png}{Création du dépôt public recordia-ilia sur GitHub avec initialisation du README.}
+
+\subsection{Gouvernance et Invitation du Collaborateur}
+
+Dans le cadre d'un projet en binôme, la gestion des droits d'accès constitue une étape clé de la gouvernance. GitHub propose un modèle de contrôle d'accès basé sur les rôles (\textit{Role-Based Access Control} -- RBAC). Pour permettre à Yassine (\texttt{Ysn-Ir}) de cloner, créer des branches et soumettre du travail directement sans passer par un modèle asymétrique de fork externe, Hachem l'a invité formellement en tant que \textbf{collaborateur direct avec droits d'écriture} (\textit{Direct access}).
+
+\figorplaceholder{images/add_collaborator.png}{Recherche et invitation formelle du collaborateur Ysn-Ir avec accès direct en écriture.}
+
+L'interface de gestion des accès de GitHub consigne l'invitation avec le statut \textit{Pending Invite} (« Awaiting Ysn-Ir's response »), illustrée sur la Figure~\ref{fig:images/add_collaborator_pending.png}. Dès validation du lien d'invitation par Yassine, les deux membres du binôme disposent des permissions requises pour interagir avec le serveur distant \texttt{origin}.
+
+\figorplaceholder{images/add_collaborator_pending.png}{Notification de confirmation et mise en attente de l'acceptation d'invitation dans les paramètres GitHub.}
+
+\subsection{Clonage Local, Premier Commit et Fichier .gitignore}
+
+Une fois le dépôt distant prêt, nous avons procédé au clonage local sur nos postes de travail respectifs via le shell PowerShell :
+
+\begin{lstlisting}[language=bash]
+git clone https://github.com/hachemite/recordia-ilia.git
+cd recordia-ilia
+\end{lstlisting}
+
+\figorplaceholder{images/clone_project.png}{Clonage initial du dépôt distant via la console PowerShell.}
+
+Afin d'éviter de polluer notre historique Git avec des artefacts éphémères, des caches Python, des environnements virtuels ou des fichiers volumineux de capture générés localement par les tests, nous avons immédiatement configuré un fichier \gitfile{.gitignore} exhaustif :
+
+\begin{lstlisting}
+# Environnements virtuels et caches Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Caches de tests et IDE
+.pytest_cache/
+.vscode/
+.idea/
+
+# Fichiers de captures locales generees
+captures/
+recordings/
+*.mp4
+*.png
+*.jpg
+*.html
+session_metadata.json
+\end{lstlisting}
+
+Nous avons ensuite enrichi le \gitfile{README.md} initial et effectué notre premier commit local, suivi de sa publication vers la branche distante \branch{main} :
+
+\begin{lstlisting}[language=bash]
+git status
+git add .
+git commit -m "first commit"
+git push origin main
+\end{lstlisting}
+
+\figorplaceholder{images/first_commit_push.png}{Premier commit local (7d56871) sur la branche main et publication sur le dépôt distant.}
+
+\begin{commandebox}
+La commande \cmd{git add .} place l'ensemble des fichiers modifiés et non ignorés dans l'\textbf{aire de préparation} (\textit{Staging Area} ou Index). La commande \cmd{git commit -m "..."} fige un instantané atomique et immuable de cet index, identifié par son empreinte cryptographique SHA-1 (\texttt{7d56871}). Enfin, \cmd{git push} transfère les nouveaux objets commits du dépôt local vers le pointeur distant \branch{origin/main}.
+\end{commandebox}
+
+% ==============================================================================
+% 4. PLANIFICATION KANBAN DANS GITHUB PROJECTS
+% ==============================================================================
+\section{Planification Agile \& Implémentation du Tableau Kanban}
+\label{sec:kanban}
+
+\subsection{Principes de la Méthode Kanban et Limites WIP}
+
+La méthode \textbf{Kanban}, issue des principes du \textit{Lean Manufacturing} développés chez Toyota puis transposés à l'ingénierie logicielle par David J. Anderson, repose sur quatre principes fondamentaux :
+\begin{enumerate}
+    \item \textbf{Visualiser le flux de travail :} Chaque unité de valeur logicielle (fonctionnalité, correction de bogue, documentation) est matérialisée sous la forme d'une carte physique ou virtuelle qui traverse différents états.
+    \item \textbf{Limiter le travail en cours (WIP -- Work In Progress) :} Empêcher l'équipe d'ouvrir simultanément plus de chantiers qu'elle n'est capable d'en clore, transformant ainsi un système de travail « poussé » (\textit{push}) en un système « tiré » (\textit{pull}).
+    \item \textbf{Gérer et mesurer le flux :} Réduire le temps de cycle (\textit{lead time}) entre l'expression d'un besoin et sa livraison en éliminant les temps de latence et les goulets d'étranglement.
+    \item \textbf{Favoriser l'amélioration continue (Kaizen) :} Réévaluer périodiquement le processus d'équipe face aux métriques réelles de production.
+\end{enumerate}
+
+Dans notre projet \textbf{RecordiaILIA}, nous avons configuré un tableau \textbf{GitHub Projects} dédié intitulé \textsf{@hachemite's RecordiaILIA-Kanban}.
+
+\figorplaceholder{images/start_kanban_templates.png}{Sélection du modèle de gestion Kanban dans la galerie GitHub Projects.}
+
+Le tableau Kanban a été structuré autour des trois colonnes canoniques prescrites par le cahier des charges :
+\begin{itemize}[leftmargin=1.5cm]
+    \item \textbf{Todo (À faire) :} Contient les tâches spécifiées, priorisées et estimées, prêtes à être prises en charge par un développeur.
+    \item \textbf{In progress (En cours) :} Regroupe les tâches sur lesquelles un équipier est activement mobilisé.
+    \item \textbf{Done (Terminé) :} Accueille les tâches dont le code est écrit, testé unitairement, validé par relecture de code (\textit{code review}) et fusionné dans \branch{main}.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    columnbox/.style={draw=darkslate, rounded corners=6pt, fill=lightgray, text width=4.5cm, minimum height=7.2cm, inner sep=6pt},
+    headerbox/.style={rounded corners=4pt, text=white, font=\bfseries\sffamily\small, text width=4.3cm, align=center, minimum height=0.7cm},
+    card/.style={draw=grayborder, rounded corners=4pt, fill=white, text width=4.1cm, inner sep=5pt, font=\sffamily\footnotesize, drop shadow={opacity=0.15, shadow xshift=1pt, shadow yshift=-1pt}},
+    wipbadge/.style={rounded corners=3pt, font=\scriptsize\sffamily\bfseries, text=white, inner sep=2pt}
+]
+    % Colonne Todo
+    \node[columnbox] (col1) at (0,0) {};
+    \node[headerbox, fill=accentblue] at (col1.north) [yshift=-0.45cm] {Todo \quad \colorbox{primaryblue!80}{\scriptsize 0 / 5}};
+    \node[card, borderleft=colorred] (c1) at ($(col1.north)+(0,-1.4cm)$) {\textbf{\issue{1} Architecture \& Hotkeys}\\\textcolor{colorred}{\textbf{Priorité : P0 / High}} \hfill \textcolor{gray}{\faUser~Ysn-Ir}};
+    \node[card] (c2) at ($(c1.south)+(0,-0.85cm)$) {\textbf{\issue{2} Create User Interface}\\\textcolor{colorred}{\textbf{Priorité : P0 / High}} \hfill \textcolor{gray}{\faUser~hachemite}};
+    \node[card] (c3) at ($(c2.south)+(0,-0.85cm)$) {\textbf{\issue{4} Screenshot Capture}\\\textcolor{colorred}{\textbf{Priorité : P0 / High}} \hfill \textcolor{gray}{\faUser~Ysn-Ir}};
+    \node[card] (c4) at ($(c3.south)+(0,-0.85cm)$) {\textbf{\issue{5} Screen Recording}\\\textcolor{colororange}{\textbf{Priorité : P1 / Med}} \hfill \textcolor{gray}{\faUser~Ysn-Ir}};
+
+    % Colonne In progress
+    \node[columnbox] (col2) at (5.2,0) {};
+    \node[headerbox, fill=colororange] at (col2.north) [yshift=-0.45cm] {In progress \quad \colorbox{darkorange}{\scriptsize 0 / 3}};
+    \node[card, draw=colororange, fill=lightorange!40] (cprog) at ($(col2.north)+(0,-1.4cm)$) {\textbf{\issue{7} Test the features}\\\textcolor{colororange}{\textbf{Priorité : P1 / Med}} \hfill \textcolor{gray}{\faUser~Ysn-Ir}\\\vspace{2pt}\textcolor{darkorange}{\textit{En cours d'exécution}}};
+
+    % Colonne Done
+    \node[columnbox] (col3) at (10.4,0) {};
+    \node[headerbox, fill=colorgreen] at (col3.north) [yshift=-0.45cm] {Done \quad \colorbox{darkgreen}{\scriptsize Terminé}};
+    \node[card, draw=colorgreen, fill=lightgreen!40] (cdone1) at ($(col3.north)+(0,-1.4cm)$) {\textbf{\issue{2} User Interface}\\\textcolor{colorgreen}{\faCheckCircle~PR \#9 Merged} \hfill \textcolor{gray}{\faUser~hachemite}};
+    \node[card, draw=colorgreen, fill=lightgreen!40] (cdone2) at ($(cdone1.south)+(0,-0.85cm)$) {\textbf{\pr{9} Feature UI}\\\textcolor{colorgreen}{\faCodeBranch~Merged into main}};
+
+    % Flèche de flux
+    \draw[->, very thick, accentblue!80] ($(col1.east)+(0,2.5cm)$) -- ($(col2.west)+(0,2.5cm)$) node[midway, above, font=\scriptsize\sffamily\bfseries] {Prise en charge};
+    \draw[->, very thick, colorgreen!80] ($(col2.east)+(0,2.5cm)$) -- ($(col3.west)+(0,2.5cm)$) node[midway, above, font=\scriptsize\sffamily\bfseries] {PR validée};
+\end{tikzpicture}
+\caption{Modélisation schématique du tableau Kanban de RecordiaILIA avec colonnes et flux d'état.}
+\label{fig:tikz_kanban}
+\end{figure}
+
+\subsection{Configuration des Limites WIP et Détection de Surcharge}
+
+Un des aspects les plus formateurs du TP a consisté à implémenter et éprouver les \textbf{WIP Limits} :
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Limite de la colonne Todo : 5 tâches.} Cette borne contraint le binôme à ne pas entasser un carnet d'exigences pléthorique sans l'avoir préalablement raffiné.
+    \item \textbf{Limite de la colonne In progress : 3 tâches.} Pour une équipe de 2 personnes, une limite de 3 autorise au maximum 1 tâche principale par développeur, plus 1 tâche en phase transitoire de test ou de revue, proscrivant strictement la dispersion cognitive.
+\end{itemize}
+
+Sur la Figure~\ref{fig:images/start_kanban_board.png}, nous visualisons le tableau Kanban à son initialisation avec les compteurs \texttt{Todo 0/5} et \texttt{In progress 0/3}.
+
+\figorplaceholder{images/start_kanban_board.png}{Initialisation du tableau Kanban avec les colonnes Todo (limite 5), In progress (limite 3) et Done.}
+
+L'efficacité visuelle de ce dispositif a été démontrée de façon spectaculaire lorsque nous avons injecté nos 7 premières tâches dans la colonne \textbf{Todo}. Le compteur a immédiatement viré à l'alerte visuelle \textcolor{colorred}{\textbf{Todo 7/5}} (Figure~\ref{fig:images/kanban_backlog_wip_exceeded.png}), matérialisant immédiatement une infraction à la règle d'équilibre du flux.
+
+\figorplaceholder{images/kanban_backlog_wip_exceeded.png}{Mise en évidence visuelle du dépassement de la limite WIP dans la colonne Todo (7/5 en alerte).}
+
+\subsection{Vues Personnalisées du Projet}
+
+Pour optimiser le pilotage opérationnel, nous avons configuré quatre vues spécialisées dans GitHub Projects, chacune répondant à un besoin d'analyse précis :
+\begin{enumerate}
+    \item \textbf{Vue Backlog (Tableau Kanban standard) :} Visualisation horizontale continue des tâches réparties entre Todo, In progress et Done.
+    \item \textbf{Vue Priority Board :} Regroupement vertical dynamique des issues selon leur niveau d'urgence (\priorityhigh, \prioritymedium, \prioritylow), garantissant que l'équipe traite les composants structurants avant les raffinements secondaires (Figure~\ref{fig:images/issues_priority_board.png}).
+    \item \textbf{Vue Team Items :} Table récapitulative groupée par responsable nominatif (\texttt{hachemite}, \texttt{Ysn-Ir}, et non assigné), offrant une visibilité instantanée sur la charge de chaque membre (Figures~\ref{fig:images/team_view_initial_todo.png} et \ref{fig:images/team_view_final.png}).
+    \item \textbf{Vue Roadmap :} Frise chronologique temporelle permettant d'aligner les jalons du projet sur le calendrier académique (Figure~\ref{fig:images/roadmap_view.png}).
+\end{enumerate}
+
+\figorplaceholder{images/issues_priority_board.png}{Vue Priority board regroupant les tâches par niveau de sévérité (High, Medium, Low).}
+
+\figorplaceholder{images/team_view_initial_todo.png}{Vue Team items affichant la répartition équilibrée de la charge initiale entre équipiers.}
+
+\figorplaceholder{images/roadmap_view.png}{Vue Roadmap dans GitHub Projects matérialisant la planification temporelle au 3 novembre 2026.}
+
+\subsection{Matrice des Issues du Projet}
+
+Le cahier des charges de RecordiaILIA a été découpé en \textbf{8 issues formelles}, complétées par des branches d'évolutions et de correctifs. Chaque issue a été consignée sur GitHub avec son intitulé technique, ses étiquettes catégorielles (\textit{labels} créés sur mesure, Figure~\ref{fig:images/create_label_feature.png}), son assigné et sa priorité.
+
+\figorplaceholder{images/create_label_feature.png}{Création personnalisée du label feature (\#0b61c8) pour le typage des tickets.}
+
+\figorplaceholder{images/create_issue_project_label.png}{Création détaillée de l'Issue \#1 avec assignation, label feature et priorité P0.}
+
+\figorplaceholder{images/issues_repo_list.png}{Registre exhaustif des 8 issues ouvertes sur le dépôt GitHub avant démarrage du sprint.}
+
+Le Tableau~\ref{tab:issues_matrix} synthétise la matrice complète des exigences du projet, leur classification et leur état d'achèvement final.
+
+\begin{table}[htbp]
+\centering
+\small
+\sffamily
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{c p{5.2cm} c c c c}
+\toprule
+\textbf{N\textsuperscript{o}} & \textbf{Intitulé de l'Exigence} & \textbf{Priorité} & \textbf{Assigné} & \textbf{Labels} & \textbf{Statut} \\
+\midrule
+\rowcolor{lightred!35}
+\issue{1} & Design project architecture \& hotkeys & \priorityhigh & \texttt{Ysn-Ir} & \texttt{feature} & \textcolor{colorgreen}{\textbf{Closed (Done)}} \\
+\rowcolor{lightred!35}
+\issue{2} & Create the user interface & \priorityhigh & \texttt{hachemite} & \texttt{feature}, \texttt{UI} & \textcolor{colorgreen}{\textbf{Closed (Done)}} \\
+\rowcolor{lightred!35}
+\issue{4} & Develop screenshot capture & \priorityhigh & \texttt{Ysn-Ir} & \texttt{feature}, \texttt{Capture} & \textcolor{colorgreen}{\textbf{Closed (Done)}} \\
+\rowcolor{lightorange!35}
+\issue{3} & Develop file saving and settings & \prioritymedium & \texttt{Ysn-Ir} & \texttt{feature} & \textcolor{colorgreen}{\textbf{Closed (Done)}} \\
+\rowcolor{lightorange!35}
+\issue{5} & Develop screen recording & \prioritymedium & \texttt{Ysn-Ir} & \texttt{feature}, \texttt{Capture} & \textcolor{colorgreen}{\textbf{Closed (Done)}} \\
+\rowcolor{lightorange!35}
+\issue{6} & Develop file saving and settings (Doublon) & \prioritymedium & \textit{Unassigned} & \texttt{feature} & \textcolor{colorgreen}{\textbf{Closed (Done)}} \\
+\rowcolor{lightorange!35}
+\issue{7} & Test the features & \prioritymedium & \texttt{Ysn-Ir} & \texttt{bug} & \textcolor{colorgreen}{\textbf{Closed (Done)}} \\
+\rowcolor{lightteal!35}
+\issue{8} & Write documentation and report & \prioritylow & \textit{Unassigned} & \texttt{documentation} & \textcolor{colorgreen}{\textbf{Closed (Done)}} \\
+\bottomrule
+\end{tabularx}
+\caption{Matrice complète des 8 issues du projet RecordiaILIA avec priorisation et affectation.}
+\label{tab:issues_matrix}
+\end{table}
+
+\subsection{Automatisation des Flux de Travail (Workflows Automation)}
+
+L'intégration étroite entre GitHub Issues, les Pull Requests et GitHub Projects permet d'éliminer les tâches administratives manuelles sources d'oubli grâce aux \textbf{Workflows Automation}.
+
+Comme illustré sur la Figure~\ref{fig:images/workflow_automation_active.png}, nous avons activé les règles automatiques de GitHub Projects :
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Item added to project :} Toute nouvelle issue créée dans le dépôt est automatiquement injectée dans la colonne \textbf{Todo}.
+    \item \textbf{Pull request linked to issue :} L'association d'une PR bascule l'issue associée vers \textbf{In progress}.
+    \item \textbf{Pull request merged $\rightarrow$ Set value Done :} Dès qu'une Pull Request est fusionnée dans \branch{main}, la carte Kanban correspondante est instantanément déplacée dans la colonne \textbf{Done}, et l'issue GitHub parente est close sans intervention humaine.
+\end{itemize}
+
+\figorplaceholder{images/workflow_automation_active.png}{Activation de la règle d'automatisation GitHub Projects : Pull request merged $\rightarrow$ Status: Done.}
+
+% ==============================================================================
+% 5. LE WORKFLOW COLLABORATIF ET CYCLE DE VIE D'UNE FONCTIONNALITÉ
+% ==============================================================================
+\section{Workflow Collaboratif \& Cycle de Vie d'une Fonctionnalité}
+\label{sec:workflow}
+
+\subsection{La Stratégie « Feature Branch Workflow »}
+
+Pour éviter l'écueil classique des étudiants débutants consistant à commiter pêle-mêle directement sur la branche principale, nous avons banni tout commit direct sur \branch{main}. Nous avons appliqué la rigueur du \textbf{Feature Branch Workflow} combinée aux conventions de nommage sémantique \textbf{Conventional Commits} (\texttt{feat:}, \texttt{fix:}, \texttt{docs:}, \texttt{test:}).
+
+Le cycle de vie standard d'une fonctionnalité se décompose en 8 étapes synchronisées :
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.85cm and 0.6cm,
+    stepnode/.style={draw=accentblue, rounded corners=3pt, fill=lightblue, font=\sffamily\scriptsize\bfseries, align=center, inner sep=4pt, text width=2.4cm},
+    arrow/.style={->, >=stealth, thick, colororange}
+]
+    \node[stepnode] (s1) {1. Sélection Issue\\(\issue{2} Todo $\rightarrow$ In prog)};
+    \node[stepnode, right=of s1] (s2) {2. Création Branche\\(\branch{feature/...})};
+    \node[stepnode, right=of s2] (s3) {3. Dév \& Tests\\(\cmd{pytest})};
+    \node[stepnode, right=of s3] (s4) {4. Commit sémantique\\(\cmd{feat(ui): ...})};
+
+    \node[stepnode, below=of s4] (s5) {5. Publication\\(\cmd{git push -u})};
+    \node[stepnode, left=of s5] (s6) {6. Pull Request\\(Mot-clé \texttt{Closes \#2})};
+    \node[stepnode, left=of s6] (s7) {7. Revue de Code\\(\textit{Code Review})};
+    \node[stepnode, left=of s7] (s8) {8. Merge \& Done\\(Fermeture auto)};
+
+    \draw[arrow] (s1) -- (s2);
+    \draw[arrow] (s2) -- (s3);
+    \draw[arrow] (s3) -- (s4);
+    \draw[arrow] (s4) -- (s5);
+    \draw[arrow] (s5) -- (s6);
+    \draw[arrow] (s6) -- (s7);
+    \draw[arrow] (s7) -- (s8);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Étude de Cas Complète : La Fonctionnalité UI (\issue{2} et PR \#9)}
+
+Pour illustrer ce cycle de bout en bout, retraçons l'intégration de la fonctionnalité d'interface utilisateur pilotée par Hachem.
+
+\subsubsection{Étape 1 : Synchronisation et Création de Branche Locale}
+Avant d'écrire la moindre ligne de code, le développeur met à jour sa branche locale par rapport au serveur distant et crée une branche d'isolement :
+\begin{lstlisting}[language=bash]
+git switch main
+git pull origin main
+git switch -c feature/Creating_user_interface
+\end{lstlisting}
+
+\figorplaceholder{images/verify_pull_change_branch.png}{Vérification de l'état de synchronisation et basculement vers la branche feature/Creating\_user\_interface.}
+
+\subsubsection{Étape 2 : Développement du Prototype et Exécution Locale}
+Hachem a créé le module graphique initial \gitfile{src/ui/main\_window.py} et interconnecté le point d'entrée \gitfile{src/main.py}. Le prototype disposait d'une fenêtre Tkinter propre intégrant trois boutons majeurs : \textit{Take screenshot}, \textit{Start recording} et \textit{Stop recording}.
+
+\figorplaceholder{images/project_early_stage.png}{Premier prototype opérationnel de l'interface graphique Tkinter et vérification console.}
+
+\subsubsection{Étape 3 : Validation Git, Commit et Push Distant}
+Après vérification du bon fonctionnement, les fichiers modifiés ont été indexés puis validés par un commit conventionnel mentionnant l'exigence parente, avant d'être poussés sur le serveur GitHub :
+\begin{lstlisting}[language=bash]
+git status
+git add .
+git commit -m "feat(ui): create main window with capture buttons (#1)"
+git push -u origin feature/Creating_user_interface
+\end{lstlisting}
+
+\figorplaceholder{images/push_new_branch.png}{Indexation, commit (cd887b1) et publication distante de la branche avec suivi amont (-u).}
+
+\subsubsection{Étape 4 : Notification GitHub et Ouverture de la Pull Request}
+Dès réception du flux de commits, GitHub a affiché une bannière contextuelle \textit{« feature/Creating\_user\_interface had recent pushes 47 seconds ago »} invitant à créer une revue (Figure~\ref{fig:images/pr_banner_notification.png}).
+
+\figorplaceholder{images/pr_banner_notification.png}{Bannière interactive de proposition d'ouverture de Pull Request sur GitHub.}
+
+Hachem a ouvert la Pull Request formelle \pr{9} intitulée \textit{« Feature/creating user interface »} en insérant expressément le mot-clé d'association \texttt{Closes \#2} dans le corps de description.
+
+\figorplaceholder{images/create_pr_closes_issue.png}{Formulaire d'ouverture de la Pull Request \#9 liant formellement l'issue \#2 via Closes \#2.}
+
+\subsubsection{Étape 5 : Relecture, Vérification des Conflits et Fusion}
+La page de la Pull Request confirme l'absence totale de conflit avec la branche cible (\textit{« Able to merge. No conflicts with base branch »}) et identifie les deux commits constitutifs (\texttt{7d56871} et \texttt{cd887b1}).
+
+\figorplaceholder{images/pr_page_mergeable.png}{Page de relecture de la PR \#9 validée sans conflit, prête pour l'opération de fusion.}
+
+Après relecture conjointe, la PR \#9 a été fusionnée dans \branch{main} par un commit de fusion explicite :
+\begin{lstlisting}[language=bash]
+# Sur GitHub : Merge pull request #9
+# Empreinte commit resultante : 6a9c42d
+\end{lstlisting}
+
+\subsubsection{Étape 6 : Conséquences Immédiates sur le Tableau Kanban}
+Comme illustré sur les Figures~\ref{fig:images/kanban_backlog_pr_merged.png} et \ref{fig:images/team_view_pr_merged.png}, la fusion de la PR \#9 a déclenché l'automatisation GitHub Projects :
+\begin{itemize}
+    \item L'issue \issue{2} a été automatiquement fermée et basculée dans la colonne \textbf{Done}.
+    \item La carte de la Pull Request \pr{9} a également rejoint la colonne \textbf{Done}.
+    \item La colonne \textbf{Todo} est redescendue sous sa limite de saturation à $4/5$.
+\end{itemize}
+
+\figorplaceholder{images/kanban_backlog_pr_merged.png}{Tableau Kanban Backlog après fusion : l'issue \#2 et la PR \#9 sont passées en Done.}
+
+\figorplaceholder{images/team_view_pr_merged.png}{Vue Team items actualisée reflétant la prise en charge des tâches suivantes.}
+
+\subsection{Réponse Explicite à la Question Clé du TP}
+
+\begin{retenirbox}
+\textbf{Question fondamentale du TP :} \textit{« Pourquoi est-il essentiel de déplacer une tâche sur le tableau Kanban lorsqu'on la commence ou qu'on la termine ? »}
+\end{retenirbox}
+
+Le déplacement en temps réel d'une carte sur le tableau Kanban n'est nullement une contrainte bureaucratique superflue ; c'est le cœur battant qui garantit l'efficacité et la survie d'une équipe de développement logiciel. Au cours de notre travail en binôme, nous avons identifié cinq justifications techniques et managériales majeures :
+
+\begin{enumerate}[leftmargin=1.2cm]
+    \item \textbf{Garantir la vérité terrain et la transparence collective :}
+    Dans un projet collaboratif, le tableau Kanban matérialise le \textit{Radiateur d'Information} de l'équipe. Si un développeur commence à coder une fonctionnalité sans glisser sa carte en \textbf{In progress}, son binôme ignore que le travail a démarré et risque soit d'initier un travail redondant (\textit{duplicate work}), soit d'attendre passivement. Déplacer la carte donne une visibilité instantanée sur qui fait quoi à la seconde près.
+
+    \item \textbf{Faire respecter impérativement les Limites WIP (Work In Progress) :}
+    L'un des apports majeurs de Kanban est d'empêcher la dispersion mentale en limitant le nombre de tâches parallèles (dans notre projet : 3 tâches max en cours). Si les développeurs ne déplacent pas leurs cartes au démarrage, le compteur officiel reste artificiellement bas alors que la saturation réelle de l'équipe est dépassée. Le respect du flux tendu et la détection visuelle des surcharges deviennent alors impossibles.
+
+    \item \textbf{Identifier immédiatement les goulets d'étranglement (\textit{Bottlenecks}) :}
+    Lorsqu'une tâche stagne anormalement longtemps dans la colonne \textbf{In progress}, elle devient un signal d'alarme visuel pour toute l'équipe. Cela révèle qu'un développeur est bloqué par une complexité imprévue, un bogue obscur ou une contrainte matérielle. Ce signal incite immédiatement le second coéquipier à proposer de la programmation en binôme (\textit{pair programming}) pour débloquer le flux de livraison global.
+
+    \item \textbf{Synchroniser les chaînes d'intégration continue et les dépendances :}
+    D'autres fonctionnalités dépendent fréquemment de l'achèvement d'un composant socle. Déplacer une carte vers \textbf{Done} officialise que le livrable a satisfait à tous les critères d'acceptation (\textit{Definition of Done} : code écrit, testé unitairement, relu en PR et mergé). C'est le feu vert contractuel permettant aux autres équipiers d'entamer les fonctionnalités dépendantes sans risque de rupture d'API.
+
+    \item \textbf{Réduire drastiquement le coût cognitif du changement de contexte :}
+    La recherche en génie logiciel démontre que le multitâche dégrade la qualité du code et multiplie les régressions. En s'obligeant à faire glisser une tâche vers \textbf{Done} avant d'en tirer (\textit{pull}) une nouvelle depuis \textbf{Todo}, le développeur s'impose de terminer complètement un chantier (finitions, tests, documentation) au lieu de laisser des chantiers inachevés qui polluent l'esprit et le dépôt.
+\end{enumerate}
+
+% ==============================================================================
+% 6. RÉSULTAT DU TRAVAIL D'ÉQUIPE ET ÉTAT FINAL
+% ==============================================================================
+\section{Résultat du Travail d'Équipe \& État Final du Projet}
+\label{sec:resultat_equipe}
+
+Au terme du sprint de développement, les 8 exigences fonctionnelles initiales ont été rigoureusement satisfaites, testées et intégrées.
+
+Comme en atteste la Figure~\ref{fig:images/all_issues_closed.png}, l'ensemble des tickets du dépôt affiche le statut \textit{Closed} : \textbf{Open 0, Closed 8}.
+
+\figorplaceholder{images/all_issues_closed.png}{Registre GitHub Issues final : l'intégralité des 8 tickets du projet est clôturée avec succès.}
+
+Sur le tableau Kanban final (Figure~\ref{fig:images/kanban_final_board.png}), la colonne \textbf{Todo (0/5)} est intégralement vidée, témoignant de l'absorption complète du carnet de commandes. La colonne \textbf{Done (6)} regroupe les cartes d'exigences achevées, tandis que les derniers modules de test (\issue{7}) et de rédaction finale (\issue{8}) étaient alors en phase ultime de finalisation dans \textbf{In progress (2/3)}.
+
+\figorplaceholder{images/kanban_final_board.png}{Tableau Kanban final avec Todo entièrement dépilé et les livrables validés en Done.}
+
+La vue tabulaire \textbf{Team items} finale (Figure~\ref{fig:images/team_view_final.png}) confirme l'homogénéité du résultat final : les 8 cartes de fonctionnalités et de Pull Requests sont validées à l'état \textbf{Done}, attestant d'une contribution soutenue des deux équipiers.
+
+\figorplaceholder{images/team_view_final.png}{Vue tabulaire Team items finale attestant de la clôture des 8 éléments de travail.}
+
+% ==============================================================================
+% 7. GESTION D'INCIDENT CRITIQUE ET RÉCUPÉRATION GIT
+% ==============================================================================
+\section{Incident Critique : Force Push \& Divergence d'Historiques}
+\label{sec:incident}
+
+La véritable valeur pédagogique d'un projet d'ingénierie se révèle souvent dans la manière dont une équipe gère ses crises techniques. Notre projet a traversé un incident réel et hautement instructif lié à une divergence fondamentale de l'arbre des commits.
+
+\subsection{Chronologie et Origine de l'Incident}
+
+Alors que nous développions les fonctionnalités en parallèle, Yassine travaillait à un rythme soutenu sur les modules d'enregistrement vidéo et d'infrastructure. Pour nettoyer et restructurer des commits locaux avant livraison, une manipulation rapide a été exécutée côté distant : la réécriture de l'historique de la branche principale suivie d'une publication forcée (\cmd{git push --force}) vers \branch{origin/main}.
+
+Cette opération a écrasé le pointeur amont de \branch{main} sur le serveur GitHub en y substituant une nouvelle chaîne de commits dont l'ancêtre racine était le commit \texttt{81f7e7c}. 
+
+Pendant ce temps, le poste de travail local d'Hachem reposait sur l'ancienne base historique issue du commit racine \texttt{6442e23}, enrichie de deux commits locaux sur \branch{main} (\texttt{81f7e7c} puis \texttt{7d56871} « first commit »).
+
+\subsection{Le Choc du « git pull » et le Message d'Erreur}
+
+Lorsque Hachem a tenté de synchroniser son environnement local en exécutant un classique \cmd{git pull}, le moteur Git a rejeté net la fusion automatique en levant une erreur fatale :
+
+\begin{lstlisting}[language=bash]
+git pull
+\end{lstlisting}
+
+\figorplaceholder{images/incident_unrelated_histories.png}{Capture du terminal lors de l'incident : échec critique fatal: refusing to merge unrelated histories.}
+
+La console (Figure~\ref{fig:images/incident_unrelated_histories.png}) a renvoyé le diagnostic suivant :
+\begin{lstlisting}
+From https://github.com/hachemite/recordia-ilia
+ + cd887b1...f5c3970 feature/Creating_user_interface -> origin/feature/Creating_user_interface (forced update)
+ * [new branch]      feature/architecture-and-hotkeys -> origin/feature/architecture-and-hotkeys
+ * [new branch]      feature/auto-step-triggers       -> origin/feature/auto-step-triggers
+ * [new branch]      feature/documentation-and-report -> origin/feature/documentation-and-report
+ * [new branch]      feature/file-saving-and-settings -> origin/feature/file-saving-and-settings
+ * [new branch]      feature/hotkey-config-and-step-editor -> origin/feature/hotkey-config-and-step-editor
+ * [new branch]      feature/screen-recording         -> origin/feature/screen-recording
+ * [new branch]      feature/screenshot-capture       -> origin/feature/screenshot-capture
+ * [new branch]      feature/steps-recorder           -> origin/feature/steps-recorder
+ * [new branch]      feature/test-features            -> origin/feature/test-features
+ + 81f7e7c...49c2d9a main                             -> origin/main (forced update)
+fatal: refusing to merge unrelated histories
+\end{lstlisting}
+
+\begin{problemebox}
+\textbf{Explication technique de l'erreur :} Par mesure de sécurité absolue, depuis la version 2.9 de Git, l'algorithme de fusion récursive refuse de combiner deux branches qui ne partagent aucun ancêtre commun immédiat (\textit{unrelated histories}). Le force-push ayant dissocié les racines, Git a considéré la branche distante \branch{origin/main} et la branche locale \branch{main} comme deux projets totalement étrangers.
+\end{problemebox}
+
+\subsection{Diagnostic Approfondi et Procédure de Récupération}
+
+Face à cette situation de blocage, nous avons appliqué une démarche d'investigation méthodique en quatre étapes :
+
+\begin{enumerate}
+    \item \textbf{Sauvegarde préventive de sécurité :} Avant toute manipulation destructive, Hachem a archivé son travail en cours sur une branche locale de sauvegarde (\branch{backup/pre-reset}) afin de garantir qu'aucun fichier ne serait irrémédiablement perdu.
+    \item \textbf{Mesure de la divergence :} La commande \cmd{git status} a révélé l'ampleur du fossé : \textit{« Your branch and 'origin/main' have diverged, and have 2 and 27 different commits each, respectively »}.
+    \item \textbf{Inspection de l'historique local :} Un examen rapide avec \cmd{git log --oneline -5} a confirmé la présence des 2 anciens commits locaux isolés (\texttt{7d56871} et \texttt{81f7e7c}).
+    \item \textbf{Réalignement par réinitialisation dure (\cmd{git reset --hard}) :} Les modifications utiles d'Hachem ayant été préalablement intégrées dans les branches d'entités distantes réécrites, la décision a été prise d'aligner autoritairement la branche locale sur la référence distante officielle :
+\end{enumerate}
+
+\begin{lstlisting}[language=bash]
+git switch main
+git reset --hard origin/main
+\end{lstlisting}
+
+\figorplaceholder{images/incident_recovery_graph.png}{Résolution réussie : réinitialisation dure sur origin/main et vérification du graphe unifié.}
+
+La console (Figure~\ref{fig:images/incident_recovery_graph.png}) confirme le rétablissement immédiat de l'intégrité :
+\begin{lstlisting}
+HEAD is now at 49c2d9a docs: finalize academic report PDF attributed to Ysn-Ir
+\end{lstlisting}
+
+Un contrôle final via \cmd{git log --oneline --graph --all -20} a validé que l'arbre des commits était redevenu parfaitement cohérent, linéaire et sain.
+
+\subsection{Mesures Préventives et Règles de Protection}
+
+Pour interdire formellement la réitération d'un tel scénario en environnement de production, nous avons configuré les règles de gouvernance suivantes :
+
+\begin{leconbox}
+\textbf{Règles de Protection de Branche (\textit{Branch Protection Rules}) :}
+\begin{enumerate}
+    \item \textbf{Interdiction absolue du \cmd{git push --force}} sur la branche de production \branch{main}.
+    \item \textbf{Obligation de passer par une Pull Request} avec approbation formelle d'au moins un relecteur avant toute fusion.
+    \item \textbf{Validation obligatoire des tests automatisés} (\textit{Status checks must pass}) en amont de l'intégration.
+\end{enumerate}
+Cette expérience vécue a transformé une erreur de jeunesse en une leçon fondamentale d'ingénierie logicielle.
+\end{leconbox}
+
+% ==============================================================================
+% 8. COMMANDES GIT ÉTUDIÉES ET SCÉNARIOS PRATIQUES
+% ==============================================================================
+\section{Commandes Git Étudiées \& Scénarios Pratiques Avancés}
+\label{sec:git_commands}
+
+Dans le cadre de ce TP, nous avons manipulé et analysé en profondeur le panel complet des commandes Git indispensables à la vie d'un projet d'entreprise.
+
+\subsection{Synchronisation et Exploration : fetch, pull et log --graph}
+
+La distinction entre \cmd{git fetch} et \cmd{git pull} est cardinale :
+\begin{itemize}[leftmargin=1.2cm]
+    \item \cmd{git fetch origin} télécharge tous les nouveaux objets et met à jour les pointeurs distants (\branch{origin/main}, etc.) dans la base Git locale sans toucher à l'espace de travail (\textit{Working Directory}) ni à la branche courante. C'est une commande sans risque d'altération.
+    \item \cmd{git pull origin main} équivaut sémantiquement à un \cmd{git fetch} immédiatement suivi d'un \cmd{git merge FETCH\_HEAD}. Elle tente d'intégrer les modifications distantes dans la branche active, pouvant générer des conflits.
+\end{itemize}
+
+Pour ausculter la topologie réelle des branches sans artifice graphique externe, nous avons exploité la puissance de l'option graphique en ligne de commande :
+\begin{lstlisting}[language=bash]
+git log --graph --oneline --decorate --all
+\end{lstlisting}
+Cette commande trace l'arbre exact des bifurcations de branches et matérialise les fusions non accélérées (\cmd{--no-ff}), garantissant une traçabilité totale des cycles de vie fonctionnels.
+
+\subsection{Inspection Différentielle avec git diff}
+
+Lors des phases de maintenance et de correction de bogues ultérieures, nous avons utilisé \cmd{git diff --stat} pour quantifier précisément l'impact de chaque chantier avant commit ou relecture :
+
+\begin{lstlisting}[language=bash]
+git diff --stat main fix/9-no-fake-captures
+git diff --stat main fix/10-video-writer-check
+git diff --stat main fix/11-hotkey-ui-error
+git diff --stat main docs/14-license-readme
+\end{lstlisting}
+
+\figorplaceholder{images/git_diff_branches.png}{Inspection synthétique des modifications par branches avec git diff --stat.}
+
+Comme le montre la Figure~\ref{fig:images/git_diff_branches.png}, cette commande fournit un décompte précis des fichiers touchés, des insertions (+) et des suppressions (-), permettant d'apprécier la granularité et la pureté d'un commit correctif.
+
+\subsection{Chantiers Correctifs et Branches Dédiées}
+
+Fidèles aux principes du Feature Branch Workflow, même les corrections de bogues mineurs survenues après le sprint principal ont fait l'objet de branches d'isolation dédiées préfixées par \texttt{fix/} :
+\begin{lstlisting}[language=bash]
+git switch main
+git switch -c fix/11-hotkey-ui-error
+git add src/core/hotkeys.py src/main.py tests/test_hotkeys.py
+git commit -m "fix(ui): surface hotkey registration errors to the user (#11)"
+\end{lstlisting}
+
+\figorplaceholder{images/git_push_commit_fix.png}{Création et validation d'un commit de correction sur la branche fix/11-hotkey-ui-error.}
+
+\subsection{Gestion des Versions par Tags Sémantiques (SemVer)}
+
+Dans tout cycle d'ingénierie logicielle, les commits représentent le flux continu de travail, tandis que les \textbf{Tags Git} jalonnent les versions stables officielles destinées au déploiement ou aux utilisateurs finaux selon la norme \textbf{Semantic Versioning} (\texttt{vMAJOR.MINOR.PATCH}).
+
+Pour marquer l'aboutissement de RecordiaILIA à l'issue de notre TP, nous avons créé un tag annoté officiel \textbf{v1.0} :
+\begin{lstlisting}[language=bash]
+# Creation d'un tag annote avec message cryptographiquement horodate
+git tag -a v1.0 -m "Release v1.0: Version finale stable validee pour soutenance TP4"
+
+# Publication explicite du tag vers le serveur distant GitHub
+git push origin v1.0
+\end{lstlisting}
+
+% TODO: Capture ecran GitHub Releases / Tags a inserer lors du prochain export
+\figorplaceholder{images/git_tag_v1.png}{Jalonnement de la version finale stable RecordiaILIA via le tag annoté v1.0 sur GitHub.}
+
+\begin{commandebox}
+Contrairement à un tag léger (\textit{lightweight}) qui n'est qu'un simple pointeur symbolique sur un commit, un \textbf{tag annoté} (\cmd{-a}) est stocké comme un objet complet dans la base de données Git : il consigne l'identité de l'auteur, sa signature, la date exacte et un message explicatif.
+\end{commandebox}
+
+\subsection{Mécanismes d'Annulation et de Réparation : restore, amend, reset}
+
+Git offre une panoplie graduée pour réparer les erreurs de manipulation selon le stade où se trouve la modification :
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Annuler une modification non indexée :} Si un fichier est altéré par erreur dans l'espace de travail, \cmd{git restore <fichier>} le restaure dans son état du dernier commit sans toucher au reste.
+    \item \textbf{Désindexer un fichier :} Si un fichier indésirable a été ajouté à l'index avec \cmd{git add}, \cmd{git restore --staged <fichier>} le retire de l'index tout en conservant son contenu dans le répertoire de travail.
+    \item \textbf{Rectifier le dernier commit (\cmd{--amend}) :} Pour corriger une faute de frappe dans un message de commit ou incorporer un fichier oublié au dernier instant :
+\begin{lstlisting}[language=bash]
+git add fichier_oublie.py
+git commit --amend -m "feat(core): message de commit corrige"
+\end{lstlisting}
+    \item \textbf{Réinitialiser l'historique (\cmd{git reset}) :}
+    \begin{itemize}
+        \item \cmd{git reset --soft HEAD~1} recule le pointeur de branche d'un commit mais conserve toutes les modifications dans l'aire de préparation (staging).
+        \item \cmd{git reset --mixed HEAD~1} (comportement par défaut) recule le pointeur et vide l'index, mais garde les fichiers modifiés dans l'espace de travail.
+        \item \cmd{git reset --hard HEAD~1} détruit le commit et remet brutalement l'index et l'espace de travail à l'état du commit cible (à manipuler avec précaution extrême).
+    \end{itemize}
+\end{itemize}
+
+% TODO: Capture simulation git restore et amend
+\figorplaceholder{images/git_undo_operations.png}{Exemple d'annulation propre et de réécriture de commit via git restore et git commit --amend.}
+
+\subsection{Simulation et Résolution Pratique de Conflits de Fusion}
+
+Un conflit survient lorsque deux développeurs modifient des lignes de code identiques ou adjacentes au sein d'un même fichier dans deux branches distinctes, et que Git ne peut pas déduire automatiquement quelle version doit prévaloir.
+
+Pour démontrer notre maîtrise de ce cas de figure, nous avons simulé un scénario de conflit sur une constante de cadencement dans \gitfile{src/config/settings.py} :
+\begin{enumerate}
+    \item Sur la branche \branch{feature/fps-tuning}, la valeur de \texttt{DEFAULT\_FPS} est fixée à $60$.
+    \item Sur la branche \branch{main}, un commit concurrent modifie la même constante à $30$.
+    \item Lors de l'exécution de \cmd{git merge feature/fps-tuning}, Git interrompt la fusion et génère des \textbf{marqueurs de conflit} explicites :
+\end{enumerate}
+
+\begin{lstlisting}[language=Python]
+<<<<<<< HEAD
+DEFAULT_SCREEN_FPS = 30
+=======
+DEFAULT_SCREEN_FPS = 60
+>>>>>>> feature/fps-tuning
+\end{lstlisting}
+
+\begin{commandebox}
+\textbf{Protocole rigoureux de résolution manuelle de conflit :}
+\begin{enumerate}
+    \item Identifier les fichiers en souffrance via \cmd{git status} (section \textit{Unmerged paths}).
+    \item Ouvrir les fichiers dans l'éditeur de code, analyser la divergence avec son binôme, supprimer les marqueurs (\texttt{<<<<<<<}, \texttt{=======}, \texttt{>>>>>>>}) et conserver la logique consensuelle (ici : rendre le FPS configurable dynamiquement via les Settings).
+    \item Marquer le conflit comme résolu en indexant le fichier : \cmd{git add src/config/settings.py}.
+    \item Conclure l'intégration en créant le commit de fusion : \cmd{git commit -m "merge: resolve FPS configuration conflict"}.
+\end{enumerate}
+\end{commandebox}
+
+% TODO: Capture resolution conflit avec marqueurs Git
+\figorplaceholder{images/git_conflict_resolution.png}{Résolution manuelle de conflit d'intégration dans Visual Studio Code.}
+
+% ==============================================================================
+% 9. RÉSULTATS APPLICATIFS ET VALIDATION PAR LES TESTS
+% ==============================================================================
+\section{L'Application RecordiaILIA \& Validation par les Tests}
+\label{sec:app_tests}
+
+\subsection{Interface Utilisateur et Fonctionnalités Clés}
+
+L'application \textbf{RecordiaILIA} développée dans le cadre de ce projet constitue un utilitaire desktop complet et autonome pour la capture de problèmes et la documentation technique.
+
+L'interface principale (Figure~\ref{fig:images/app_ui_main.png}) se distingue par une ergonomie soignée, sans artifices, structurée autour de zones fonctionnelles claires :
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Gestion de Session / Projet :} Saisie d'un nom de projet explicite (ex. \texttt{screen-shots-test}) et compteur d'étapes en direct.
+    \item \textbf{Modes de Déclenchement d'Étapes (Triggers) :}
+    \begin{itemize}
+        \item \textit{Manual Trigger :} Déclenchement sur demande via le bouton principal ou par le raccourci global (\texttt{Ctrl + Shift + S}).
+        \item \textit{Auto on Mouse Click :} Enregistrement automatique d'une capture à chaque clic de souris sur l'ensemble de l'écran avec consignation des coordonnées $(x, y)$ et du bouton cliqué.
+        \item \textit{Auto Periodic Timer :} Capture automatique selon un intervalle réglable en secondes ($1.0$, $2.0$, $5.0$).
+    \end{itemize}
+    \item \textbf{Contrôle Vidéo :} Démarrage et arrêt d'enregistrements vidéo d'écran en tâche de fond (\texttt{Ctrl + Shift + R}).
+    \item \textbf{Revue et Retouche :} Bouton \textit{Review / Edit Steps} permettant de corriger les descriptions textuelles avant exportation.
+    \item \textbf{Génération de Rapport :} Bouton \textit{Finish \& Export Report} produisant le livrable documentaire complet.
+\end{itemize}
+
+\figorplaceholder[0.48\textwidth]{images/app_ui_main.png}{Interface utilisateur principale de RecordiaILIA (Steps Recorder) avec sélecteurs de modes.}
+
+La boîte de dialogue des paramètres (Figure~\ref{fig:images/app_settings_dialog.png}) offre la personnalisation complète du répertoire de destination, le re-mappage en direct des raccourcis claviers globaux, le choix du format d'image (PNG sans perte ou JPG compressé) et la sélection du framerate vidéo.
+
+\figorplaceholder{images/app_settings_dialog.png}{Boîte de dialogue modale de configuration des paramètres de RecordiaILIA.}
+
+\subsection{Artefacts Générés : Captures Horodatées et Rapports HTML}
+
+À chaque session de travail, RecordiaILIA génère une arborescence isolée et horodatée au sein du dossier \gitfile{Pictures/RecordiaCaptures/Projects/} :
+
+\figorplaceholder{images/saved_screenshots_explorer.png}{Organisation hiérarchique des captures d'écran horodatées dans l'explorateur Windows.}
+
+L'utilitaire synthétise l'ensemble des données collectées sous la forme d'un \textbf{rapport HTML interactif} (\gitfile{report.html}) qui s'ouvre automatiquement dans le navigateur à la clôture de la session (Figure~\ref{fig:images/saved_html_report_browser.png}). Chaque étape documente avec précision l'horodatage, le titre de la fenêtre active détectée via l'API Win32, la coordonnée du pointeur et l'image associée.
+
+\figorplaceholder{images/saved_html_report_browser.png}{Rapport HTML généré automatiquement par RecordiaILIA affiché dans le navigateur Brave.}
+
+La Figure~\ref{fig:images/app_live_terminal_execution.png} illustre les journaux d'exécution en direct émis sur la console Python lors de l'enchaînement fluide des captures et des détections de raccourcis globaux.
+
+\figorplaceholder{images/app_live_terminal_execution.png}{Exécution temps réel de RecordiaILIA avec logs des événements de capture et raccourcis.}
+
+\subsection{Assurance Qualité : Validation Continue par les Tests}
+
+Pour garantir qu'aucun commit ou fusion de branche n'altère le comportement des briques existantes, nous avons mis en place une suite exhaustive de tests unitaires et d'intégration couvrant tous les sous-systèmes logiciels :
+\begin{itemize}[leftmargin=1.2cm]
+    \item \gitfile{test_auto_stepper.py} : Vérification des transitions d'états, du déclencheur périodique et de l'arrêt au repos.
+    \item \gitfile{test_file_manager.py} : Contrôle de la création des dossiers, de l'unicité de l'horodatage et du basculement de répertoire.
+    \item \gitfile{test_hotkeys.py} : Validation de l'enregistrement, de l'écoute et de l'interruption des raccourcis \texttt{pynput}.
+    \item \gitfile{test_recorder.py} : Test du démarrage du thread d'enregistrement vidéo OpenCV et de la fermeture propre du fichier.
+    \item \gitfile{test_screenshot.py} : Robustesse du moteur de capture et levée d'exception contrôlée si aucun backend n'est disponible.
+    \item \gitfile{test_session_manager.py} : Validation de la persistance JSON, de la mise à jour des annotations et de l'export HTML.
+    \item \gitfile{test_settings.py} : Test des valeurs par défaut et de la sauvegarde sur disque des préférences.
+    \item \gitfile{test_window_info.py} : Validation de la structure de données retournée lors de l'inspection des fenêtres Win32.
+\end{itemize}
+
+Comme en atteste la Figure~\ref{fig:images/pytest_execution_passed.png}, la commande \cmd{pytest -v} valide l'intégralité des \textbf{21 cas de tests automatisés} avec un taux de réussite parfait de \textbf{100\%} en $3.70$ secondes.
+
+\figorplaceholder{images/pytest_execution_passed.png}{Exécution réussie de la suite de tests automatisés pytest (21/21 tests validés).}
+
+\begin{succesbox}
+La suite de $21$ tests automatisés couvre l'ensemble des modules critiques. L'intégration de ces tests dans notre routine Git locale avant chaque création de Pull Request a constitué le socle de la qualité logicielle de RecordiaILIA.
+\end{succesbox}
+
+% ==============================================================================
+% 10. DIFFICULTÉS RENCONTRÉES ET LEÇONS APPRISES
+% ==============================================================================
+\section{Difficultés Rencontrées, Réalités d'Équipe \& Leçons Apprises}
+\label{sec:lecons}
+
+La pratique de l'ingénierie logicielle se heurte inévitablement aux aléas du monde réel. Ce projet en binôme a été le théâtre de plusieurs défis concrets que nous avons surmontés collectivement :
+
+\subsection{Contraintes Matérielles et Instabilité Réseau}
+L'une des premières difficultés pratiques a été l'instabilité intermittente de la connexion Internet de l'un des équipiers lors des sessions de travail à distance en soirée. Pousser des vidéos de test volumineuses ou cloner des dépôts complets lors de coupures réseau générait des échecs de push partiels et des verrous de lock Git (\texttt{.git/index.lock}). Nous avons résolu ce problème en configurant des temporisations adaptées et en veillant à ne commiter que le strict nécessaire textuel, excluant tout binaire lourd grâce au \gitfile{.gitignore}.
+
+\subsection{Découpage Modulaire et Synchronisation des Interfaces}
+Au début du développement, la frontière entre l'interface utilisateur Tkinter (conçue par Hachem) et les moteurs système bas niveau (conçus par Yassine) manquait de formalisation. L'interface appelait directement des fonctions de capture qui n'étaient pas encore finalisées, provoquant des erreurs à l'exécution. Nous avons corrigé cette dérive en introduisant des interfaces abstraites (\gitfile{src/capture/base.py}) et des bouchons (\textit{stubs}), permettant à Hachem de tester le comportement de l'IHM avec des simulations en attendant l'intégration des véritables moteurs OpenCV et mss.
+
+\subsection{Gestion de l'Incident de Force Push : La Leçon de Discipline}
+L'incident de divergence d'historiques (\textit{unrelated histories}) analysé à la Section~\ref{sec:incident} a constitué le moment le plus formateur du TP. Il a révélé le danger mortel du raccourci consistant à faire un \cmd{git push --force} sur une branche partagée. Cet incident a transformé notre posture : nous sommes passés d'une utilisation spontanée et intuitive de Git à une application rigoureuse des standards industriels, formalisant l'interdiction du force-push et la sanctuarisation de la branche \branch{main}.
+
+\subsection{Synthèse des Leçons Apprises}
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Le Kanban est un instrument de pilotage, pas un simple tableau d'affichage :} Son efficacité découle de la discipline avec laquelle chaque membre actualise l'état de ses tâches en temps réel.
+    \item \textbf{Des commits petits, atomiques et explicites :} Il est infiniment plus simple de fusionner, relire et le cas échéant annuler cinq petits commits bien délimités qu'un commit gigantesque touchant vingt fichiers d'un coup.
+    \item \textbf{La communication humaine reste souveraine :} Aucun outil technologique, aussi perfectionné soit-il (GitHub, CI/CD, Kanban), ne remplace un échange verbal clair de deux minutes entre équipiers avant d'opérer un rebasage ou une refonte d'architecture.
+\end{itemize}
+
+% ==============================================================================
+% 11. CONCLUSION GÉNÉRALE
+% ==============================================================================
+\section{Conclusion Générale \& Perspectives}
+\label{sec:conclusion}
+
+Ce travail pratique de \textbf{Gestion de Projet Logiciel} a permis de confronter les théories de l'ingénierie logicielle aux exigences concrètes du développement collaboratif. À travers la réalisation de l'application desktop \textbf{RecordiaILIA}, nous avons non seulement développé un utilitaire fonctionnel, performant et validé par une batterie de $21$ tests automatisés, mais nous avons surtout acquis les réflexes méthodologiques qui caractérisent un ingénieur logiciel professionnel.
+
+Nous avons éprouvé et maîtrisé la chaîne complète de pilotage agile :
+\begin{itemize}[leftmargin=1.2cm]
+    \item La mise en œuvre d'un tableau Kanban avec colonnes réglementées et respect scrupuleux des limites WIP.
+    \item La traçabilité intégrale entre exigences fonctionnelles, branches isolées, commits conventionnels et Pull Requests.
+    \item L'automatisation des règles de transition dans GitHub Projects.
+    \item La résilience technique face aux incidents d'historique Git et la maîtrise des commandes de récupération avancées.
+\end{itemize}
+
+En perspective, RecordiaILIA pourrait être enrichi par l'intégration d'un pipeline de \textbf{GitHub Actions} pour exécuter automatiquement les tests à chaque Pull Request sur des environnements virtualisés Windows et Linux, ainsi que par la génération automatique de packages exécutables autonomes (\texttt{.exe}) via PyInstaller lors de la publication de tags de version.
+
+Cette expérience en binôme au sein de la filière \textbf{ILIA} de l'\textbf{ENSA de Fès} constitue un socle solide pour nos futurs projets d'envergure en entreprise et nos projets de fin d'études.
+
+% ==============================================================================
+% ANNEXES
+% ==============================================================================
+\newpage
+\appendix
+\section{Annexe A : Journal Synthétique des Commandes Git Exécutées}
+\label{annexe:commands}
+
+Le tableau ci-dessous récapitule les principales commandes Git manipulées durant le TP, leur contexte d'usage et leur signification technique :
+
+\small
+\sffamily
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{p{4.8cm} p{4.2cm} X}
+\toprule
+\textbf{Commande Git} & \textbf{Contexte d'Usage} & \textbf{Signification / Effet} \\
+\midrule
+\cmd{git clone <url>} & Initialisation du projet & Copie le dépôt distant et crée la référence locale \branch{origin}. \\
+\cmd{git switch -c feature/<nom>} & Nouvelle exigence & Crée et bascule immédiatement sur une branche isolée. \\
+\cmd{git status} & En continu & Inspecte l'état du working directory et de l'aire de préparation. \\
+\cmd{git add <fichiers>} & Avant commit & Prépare les fichiers modifiés dans l'index (staging area). \\
+\cmd{git commit -m "..."} & Validation atomique & Enregistre un instantané immuable doté d'un hash SHA-1. \\
+\cmd{git push -u origin <branche>} & Fin de sprint & Publie la branche sur GitHub en établissant la liaison amont. \\
+\cmd{git fetch origin} & Synchronisation douce & Récupère les métadonnées distantes sans impacter le code local. \\
+\cmd{git pull origin main} & Synchronisation active & Récupère et fusionne immédiatement les nouveautés distantes. \\
+\cmd{git merge --no-ff <branche>} & Intégration de feature & Fusionne en forçant la création d'un commit de merge explicite. \\
+\cmd{git reset --hard origin/main} & Gestion de crise & Réaligne brutalement l'état local sur le commit distant. \\
+\cmd{git tag -a v1.0 -m "..."} & Jalonnement de version & Crée un marqueur de version annoté et horodaté. \\
+\cmd{git diff --stat main <b\_name>} & Audit différentiel & Quantifie les lignes ajoutées/supprimées entre deux branches. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section{Annexe B : Glossaire Technique Git, GitHub \& Kanban}
+\label{annexe:glossary}
+
+\begin{description}[leftmargin=1.5cm, style=nextline]
+    \item[Backlog] Réserve ordonnée de toutes les fonctionnalités, améliorations et corrections attendues sur un projet logiciel, en attente de prise en charge.
+    \item[Feature Branch] Branche éphémère isolée, créée spécifiquement pour le développement d'une fonctionnalité unique afin de ne pas perturber la stabilité de la branche principale.
+    \item[Kanban] Méthode agile de gestion visuelle des flux de travail visant à optimiser le débit de production en limitant strictement le volume de travail en cours.
+    \item[Non-Fast-Forward Merge (--no-ff)] Stratégie de fusion qui génère systématiquement un nouveau commit de fusion, préservant ainsi dans le graphe historique la trace indélébile de la branche fusionnée.
+    \item[Pull Request (PR)] Mécanisme collaboratif sur GitHub permettant à un développeur de soumettre ses modifications à la relecture, aux discussions et aux tests automatisés de son équipe avant intégration définitive.
+    \item[Semantic Versioning (SemVer)] Norme universelle de numérotation logicielle sous la forme \texttt{MAJOR.MINOR.PATCH}, où chaque composante reflète le niveau d'impact (incompatibilité, nouvelle fonctionnalité, correction de bogue).
+    \item[WIP Limit (Work In Progress)] Règle contraignante dans un tableau Kanban fixant le nombre maximum de cartes pouvant résider simultanément dans une colonne donnée.
+\end{description}
+
+\end{document}
+

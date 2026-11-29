@@ -1,0 +1,235 @@
+% ==============================================================================
+% preamble-colors.tex - Palette de couleurs et macros partagées
+% Projet RecordiaILIA - TP4 Gestion de Projet Logiciel (ENSA Fès - ILIA 5)
+% ==============================================================================
+
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,shadows.blur,backgrounds}
+
+% ------------------------------------------------------------------------------
+% 1. Palette de Couleurs Sémantique (Haute Lisibilité & Contraste Élevé)
+% ------------------------------------------------------------------------------
+% Bleu primaire (Titres, structure, identité ENSA / ILIA)
+\definecolor{primaryblue}{RGB}{30, 58, 138}       % #1E3A8A - Bleu nuit profond
+\definecolor{accentblue}{RGB}{37, 99, 235}        % #2563EB - Bleu royal vif
+\definecolor{lightblue}{RGB}{239, 246, 255}       % #EFF6FF - Fond bleuté doux
+
+% Turquoise / Sarcelle (GitHub, Concepts Kanban, Issues)
+\definecolor{colorteal}{RGB}{13, 148, 136}        % #0D9488 - Teal principal
+\definecolor{darkteal}{RGB}{15, 118, 110}         % #0F766E - Teal foncé pour texte
+\definecolor{lightteal}{RGB}{240, 253, 250}       % #F0FDFA - Fond teal pastel
+
+% Orange vif (Commandes Git, Terminaux, Actions)
+\definecolor{colororange}{RGB}{234, 88, 12}       % #EA580C - Orange Git
+\definecolor{darkorange}{RGB}{194, 65, 12}        % #C2410C - Orange foncé texte
+\definecolor{lightorange}{RGB}{255, 247, 237}     % #FFF7ED - Fond orange très pâle
+
+% Violet / Pourpre (Branches Git, Pull Requests, Workflow)
+\definecolor{colorpurple}{RGB}{124, 58, 237}      % #7C3AED - Violet vif
+\definecolor{darkpurple}{RGB}{109, 40, 217}       % #6D28D9 - Violet foncé texte
+\definecolor{lightpurple}{RGB}{245, 243, 255}     % #F5F3FF - Fond violet pâle
+
+% Vert émeraude (Succès, Done, Tests passés, Merges)
+\definecolor{colorgreen}{RGB}{22, 163, 74}        % #16A34A - Vert succès
+\definecolor{darkgreen}{RGB}{21, 128, 61}         % #15803D - Vert foncé texte
+\definecolor{lightgreen}{RGB}{240, 253, 244}      % #F0FDF4 - Fond vert pâle
+
+% Rouge cramoisi (Erreurs, Incidents, Limites WIP dépassées, Priorité Haute)
+\definecolor{colorred}{RGB}{220, 38, 38}          % #DC2626 - Rouge erreur
+\definecolor{darkred}{RGB}{185, 28, 28}           % #B91C1C - Rouge foncé texte
+\definecolor{lightred}{RGB}{254, 242, 242}        % #FEF2F2 - Fond rouge pâle
+
+% Or / Ambre (À retenir, Points clés, Avertissements)
+\definecolor{colorgold}{RGB}{217, 119, 6}         % #D97706 - Ambre doré
+\definecolor{darkgold}{RGB}{180, 83, 9}           % #B45309 - Ambre foncé texte
+\definecolor{lightgold}{RGB}{254, 252, 232}       % #FEFCE8 - Fond doré pâle
+
+% Nuances Neutres (Texte, Arrière-plans de code, Bordures)
+\definecolor{darkslate}{RGB}{15, 23, 42}          % #0F172A - Texte quasi-noir
+\definecolor{grayborder}{RGB}{203, 213, 225}      % #CBD5E1 - Bordure neutre
+\definecolor{lightgray}{RGB}{248, 250, 252}       % #F8FAFC - Gris très clair
+\definecolor{codegray}{RGB}{241, 245, 249}        % #F1F5F9 - Fond code en ligne
+
+% ------------------------------------------------------------------------------
+% 2. Macros Sémantiques Typographiques
+% ------------------------------------------------------------------------------
+% Commande Git en ligne : texte orange foncé en chasse fixe sur fond gris léger
+\newcommand{\cmd}[1]{\colorbox{codegray}{\textcolor{darkorange}{\texttt{\textbf{#1}}}}}
+
+% Nom de branche : violet foncé en chasse fixe sur fond pastel violet
+\newcommand{\branch}[1]{\colorbox{lightpurple}{\textcolor{darkpurple}{\texttt{\textbf{#1}}}}}
+
+% Numéro d'Issue GitHub : badge turquoise avec symbole #
+\newcommand{\issue}[1]{\colorbox{lightteal}{\textcolor{darkteal}{\textsf{\textbf{\##1}}}}}
+
+% Numéro de Pull Request GitHub : badge violet
+\newcommand{\pr}[1]{\colorbox{lightpurple}{\textcolor{darkpurple}{\textsf{\textbf{PR\,\##1}}}}}
+
+% Nom de fichier ou répertoire
+\newcommand{\gitfile}[1]{\colorbox{codegray}{\textcolor{darkslate}{\texttt{#1}}}}
+
+% Étiquette de priorité
+\newcommand{\priorityhigh}{\colorbox{lightred}{\textcolor{darkred}{\textbf{\textsf{P0 / High}}}}}
+\newcommand{\prioritymedium}{\colorbox{lightorange}{\textcolor{darkorange}{\textbf{\textsf{P1 / Medium}}}}}
+\newcommand{\prioritylow}{\colorbox{lightteal}{\textcolor{darkteal}{\textbf{\textsf{P2 / Low}}}}}
+
+% ------------------------------------------------------------------------------
+% 3. Boîtes tcolorbox Sémantiques
+% ------------------------------------------------------------------------------
+% Boîte "À retenir" / "Point Clé" (Or / Ambre)
+\newtcolorbox{retenirbox}[1][]{
+    enhanced,
+    colback=lightgold,
+    colframe=colorgold,
+    coltitle=darkgold,
+    fonttitle=\bfseries\sffamily,
+    title={À RETENIR},
+    boxrule=1.2pt,
+    leftrule=4.5pt,
+    arc=2mm,
+    left=9pt, right=9pt, top=8pt, bottom=8pt,
+    fontupper=\small\sffamily,
+    #1
+}
+
+% Boîte "Problème rencontré" / "Incident" (Rouge)
+\newtcolorbox{problemebox}[1][]{
+    enhanced,
+    colback=lightred,
+    colframe=colorred,
+    coltitle=darkred,
+    fonttitle=\bfseries\sffamily,
+    title={PROBLÈME RENCONTRÉ},
+    boxrule=1.2pt,
+    leftrule=4.5pt,
+    arc=2mm,
+    left=9pt, right=9pt, top=8pt, bottom=8pt,
+    fontupper=\small\sffamily,
+    #1
+}
+
+% Boîte "Commande Git détaillée" (Orange)
+\newtcolorbox{commandebox}[1][]{
+    enhanced,
+    colback=lightorange,
+    colframe=colororange,
+    coltitle=darkorange,
+    fonttitle=\bfseries\sffamily,
+    title={DÉTAIL DE LA COMMANDE},
+    boxrule=1.2pt,
+    leftrule=4.5pt,
+    arc=2mm,
+    left=9pt, right=9pt, top=8pt, bottom=8pt,
+    fontupper=\small\sffamily,
+    #1
+}
+
+% Boîte "Leçon apprise" / "Bonne pratique" (Teal)
+\newtcolorbox{leconbox}[1][]{
+    enhanced,
+    colback=lightteal,
+    colframe=colorteal,
+    coltitle=darkteal,
+    fonttitle=\bfseries\sffamily,
+    title={LEÇON APPRISE \& BONNE PRATIQUE},
+    boxrule=1.2pt,
+    leftrule=4.5pt,
+    arc=2mm,
+    left=9pt, right=9pt, top=8pt, bottom=8pt,
+    fontupper=\small\sffamily,
+    #1
+}
+
+% Boîte "Succès / Validation" (Vert)
+\newtcolorbox{succesbox}[1][]{
+    enhanced,
+    colback=lightgreen,
+    colframe=colorgreen,
+    coltitle=darkgreen,
+    fonttitle=\bfseries\sffamily,
+    title={VALIDATION QUALITÉ},
+    boxrule=1.2pt,
+    leftrule=4.5pt,
+    arc=2mm,
+    left=9pt, right=9pt, top=8pt, bottom=8pt,
+    fontupper=\small\sffamily,
+    #1
+}
+
+% Bloc Terminal / Log interactif
+\newtcolorbox{terminallog}[1][]{
+    enhanced,
+    colback=darkslate,
+    colframe=darkslate!80!white,
+    coltext=white,
+    boxrule=1pt,
+    arc=2.5mm,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    fontupper=\ttfamily\scriptsize,
+    breakable,
+    #1
+}
+
+% ------------------------------------------------------------------------------
+% 4. Macro Robuste pour les Captures d'Écran et Placeholders
+% ------------------------------------------------------------------------------
+% Si le fichier image existe, on l'affiche avec sa légende.
+% S'il n'existe pas, on affiche un cadre gris pointillé "Capture à ajouter"
+% sans bloquer la compilation Overleaf !
+\newcommand{\figorplaceholder}[3][0.92\textwidth]{%
+    \IfFileExists{#2}{%
+        \begin{figure}[htbp]
+            \centering
+            \includegraphics[width=#1]{#2}
+            \caption{#3}
+            \label{fig:\detokenize{#2}}
+        \end{figure}
+    }{%
+        \begin{figure}[htbp]
+            \centering
+            \begin{tcolorbox}[
+                enhanced,
+                colback=gray!8,
+                colframe=gray!60,
+                coltext=darkslate,
+                boxrule=1pt,
+                arc=2mm,
+                borderline={1pt}{0pt}{gray!70, dashed},
+                width=#1,
+                halign=center,
+                top=16pt, bottom=16pt
+            ]
+                \textbf{\textcolor{colorred}{\faIcon{image}\quad Capture d'écran à ajouter}}\\[4pt]
+                \small\textsf{Fichier attendu : \texttt{\detokenize{#2}}}\\[2pt]
+                \footnotesize\textit{#3}
+            \end{tcolorbox}
+            \caption{#3}
+            \label{fig:\detokenize{#2}}
+        \end{figure}
+    }%
+}
+
+% Version compacte adaptée aux slides Beamer
+\newcommand{\beamerfigorplaceholder}[3][\textwidth]{%
+    \IfFileExists{#2}{%
+        \includegraphics[width=#1,height=0.62\textheight,keepaspectratio]{#2}%
+    }{%
+        \begin{tcolorbox}[
+            enhanced,
+            colback=gray!10,
+            colframe=gray!50,
+            borderline={1pt}{0pt}{gray!70, dashed},
+            width=#1,
+            halign=center,
+            top=12pt, bottom=12pt
+        ]
+            \textbf{\textcolor{colorred}{Capture d'écran à insérer}}\\[2pt]
+            \footnotesize\texttt{\detokenize{#2}}\\[2pt]
+            \scriptsize\textit{#3}
+        \end{tcolorbox}%
+    }%
+}
+
